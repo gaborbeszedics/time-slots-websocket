@@ -1,0 +1,26 @@
+version: "3.9"
+
+services:
+  backend:
+    build: ./backend
+    container_name: time-slots-ws-backend
+    image: time-slots-ws-backend:1.0.0
+    restart: always
+    environment:
+      - ADMIN_TOKEN=${ADMIN_TOKEN}
+    ports:
+      - "3001:3001"
+    volumes:
+      - ./backend/data:/data:rw
+
+  frontend:
+    build: ./frontend
+    container_name: time-slots-ws-frontend
+    image: time-slots-ws-frontend:1.0.0
+    restart: always
+    environment:
+      - VITE_WS_URL=${WS_URL}
+    ports:
+      - "8080:80"
+    depends_on:
+      - backend
